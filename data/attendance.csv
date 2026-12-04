@@ -1,0 +1,11 @@
+student_id,date,status
+STU001,2026-11-28,Present
+STU001,2026-11-29,Present
+STU001,2026-11-30,Absent
+STU002,2026-11-28,Present
+STU002,2026-11-29,Present
+STU002,2026-11-30,Present
+STU003,2026-11-28,Absent
+STU003,2026-11-29,Present
+STU003,2026-11-30,Present
+101,2026-12-04,Present
