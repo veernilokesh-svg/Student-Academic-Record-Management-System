@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Report Cards | Academia{% endblock %}
+{% block content %}
+<header class="topbar no-print"><div><p class="eyebrow">DOCUMENTS</p><h1>Report Cards</h1></div><button class="secondary" onclick="window.print()">Print Report Card</button></header>
+<form method="get" action="{{ url_for('report_card') }}" class="search no-print">
+  <select name="student_id" required><option value="">Select student</option>{% for student_id, student in students.items() %}<option value="{{ student_id }}">{{ student.name }} ({{ student_id }})</option>{% endfor %}</select><button type="submit">Generate</button>
+</form>
+{% if student and result %}
+<section class="card report-sheet">
+  <div class="report-heading"><div class="brand-mark">A</div><div><p>ACADEMIA</p><h2>Student Report Card</h2></div></div>
+  <div class="report-profile"><div><span>Student Name</span><strong>{{ student.name }}</strong></div><div><span>Student ID</span><strong>{{ student.student_id }}</strong></div><div><span>Course</span><strong>{{ student.course }}</strong></div><div><span>Year</span><strong>{{ student.year }}</strong></div></div>
+  <table><thead><tr><th>Subject</th><th>Obtained</th><th>Maximum</th><th>Status</th></tr></thead><tbody>
+  {% for subject_id, subject in subjects.items() %}
+  <tr><td><strong>{{ subject.subject_name }}</strong></td><td>{{ result.subject_marks[subject_id]|round(1) }}</td><td>{{ subject.maximum_marks|round(1) }}</td><td><span class="status {{ result.subject_status(subject_id)|lower }}">{{ result.subject_status(subject_id) }}</span></td></tr>
+  {% endfor %}</tbody></table>
+  <div class="report-footer"><div><span>Total Marks</span><strong>{{ result.total|round(1) }} / {{ result.maximum_total|round(1) }}</strong></div><div><span>Percentage</span><strong>{{ result.percentage|round(1) }}%</strong></div><div><span>Grade</span><strong>{{ result.grade }}</strong></div><div><span>Overall Result</span><strong>{{ result.overall_status() }}</strong></div></div>
+</section>
+{% else %}
+<div class="card empty no-print">Select a student with complete marks to generate a report card.</div>
+{% endif %}
+{% endblock %}

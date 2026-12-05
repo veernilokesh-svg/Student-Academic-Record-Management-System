@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Attendance | Academia{% endblock %}
+{% block content %}
+<header class="topbar"><div><p class="eyebrow">DAILY RECORD</p><h1>Attendance</h1></div><button class="primary" data-open-modal="attendance-modal">+ Record Attendance</button></header>
+<section class="attendance-grid">{% for record in records %}
+  <article class="card attendance-card"><div class="attendance-head"><div class="person"><div class="avatar">{{ record.student.name[0] }}</div><div><strong>{{ record.student.name }}</strong><span>{{ record.student.student_id }}</span></div></div><div class="attendance-rate">{{ record.percentage|round(1) if record.percentage is not none else '—' }}%<span>Attendance</span></div></div>
+  <div class="attendance-days">{% for date, status in record.attendance %}<div><strong>{{ date }}</strong><span class="status {{ status|lower }}">{{ status }}</span></div>{% else %}<p class="empty">No attendance recorded.</p>{% endfor %}</div></article>
+{% else %}<div class="card empty">No students found.</div>{% endfor %}</section>
+<dialog id="attendance-modal"><form method="post" class="modal-form"><div class="modal-head"><h2>Record Attendance</h2><button type="button" class="close" data-close-modal>×</button></div><label>Student<select name="student_id" required><option value="">Select student</option>{% for student_id, student in students.items() %}<option value="{{ student_id }}">{{ student.name }} ({{ student_id }})</option>{% endfor %}</select></label><label>Date<input name="date" type="date" required></label><label>Status<select name="status" required><option>Present</option><option>Absent</option></select></label><button class="primary" type="submit">Save Attendance</button></form></dialog>
+{% endblock %}

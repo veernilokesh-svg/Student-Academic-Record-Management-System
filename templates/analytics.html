@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Subject Analytics | Academia{% endblock %}
+{% block content %}
+<header class="topbar"><div><p class="eyebrow">ANALYTICS</p><h1>Subject Analytics</h1></div></header>
+<section class="card analytics-chart"><div class="card-head"><div><p class="eyebrow">AVERAGE MARKS</p><h2>Subject Comparison</h2></div></div><canvas id="subject-chart"></canvas></section>
+<section class="card table-card"><table><thead><tr><th>Subject</th><th>Maximum</th><th>Average</th><th>Below Pass Mark</th></tr></thead><tbody>
+{% for record in records %}
+<tr><td><strong>{{ record.name }}</strong><span class="muted">{{ record.id }}</span></td><td>{{ record.maximum|round(1) }}</td><td>{{ record.average|round(1) if record.average is not none else 'No marks' }}</td><td>{% if record.below %}{% for student, mark in record.below %}<span class="status fail">{{ student.name }} · {{ mark|round(1) }}</span>{% endfor %}{% else %}<span class="muted">None</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="empty">No subjects found.</td></tr>{% endfor %}</tbody></table></section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = {{ records|map(attribute="name")|list|tojson }};
+const averages = {{ records|map(attribute="average")|map("default", 0, true)|list|tojson }};
+const canvas = document.getElementById("subject-chart");
+if (canvas && typeof Chart !== "undefined") new Chart(canvas, {type:"bar",data:{labels,datasets:[{label:"Average marks",data:averages,backgroundColor:"#3157d5",borderRadius:6}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+</script>
+{% endblock %}

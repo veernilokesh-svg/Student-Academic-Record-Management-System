@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Results | Academia{% endblock %}
+{% block content %}
+<header class="topbar"><div><p class="eyebrow">ACADEMIC RESULTS</p><h1>Student Results</h1></div></header>
+<form method="get" class="search">
+  <select name="student_id" required>
+    <option value="">Select student</option>
+    {% for student_id, student in students.items() %}
+      <option value="{{ student_id }}" {% if selected_id == student_id %}selected{% endif %}>{{ student.name }} ({{ student_id }})</option>
+    {% endfor %}
+  </select>
+  <button type="submit">View Result</button>
+</form>
+{% if student and result %}
+<section class="card table-card">
+  <div class="card-head"><div><p class="eyebrow">{{ student.student_id }}</p><h2>{{ student.name }}</h2></div><span class="status {{ result.overall_status().lower() }}">{{ result.overall_status() }}</span></div>
+  <table><thead><tr><th>Subject</th><th>Marks</th><th>Percentage</th><th>Status</th></tr></thead><tbody>
+  {% for subject_id, subject in subjects.items() %}
+    {% if subject_id in result.subject_marks %}
+      {% set mark = result.subject_marks[subject_id] %}
+      <tr><td><strong>{{ subject.subject_name }}</strong></td><td>{{ mark|round(1) }} / {{ subject.maximum_marks|round(1) }}</td><td>{{ (mark / subject.maximum_marks * 100)|round(1) }}%</td><td><span class="status {{ result.subject_status(subject_id)|lower }}">{{ result.subject_status(subject_id) }}</span></td></tr>
+    {% endif %}
+  {% else %}<tr><td colspan="4" class="empty">No subjects found.</td></tr>{% endfor %}
+  </tbody></table>
+  <div class="summary-stats"><div><span>Total</span><strong>{{ result.total|round(1) }} / {{ result.maximum_total|round(1) }}</strong></div><div><span>Percentage & Grade</span><strong>{{ result.percentage|round(1) }}% · {{ result.grade }}</strong></div></div>
+</section>
+{% endif %}
+{% endblock %}

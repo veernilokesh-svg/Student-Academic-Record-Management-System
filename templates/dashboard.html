@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Academia{% endblock %}
+{% block content %}
+<header class="topbar">
+  <div><p class="eyebrow">OVERVIEW</p><h1>Academic Dashboard</h1></div>
+</header>
+<section class="stats">
+  <article><div class="stat-icon blue">♙</div><div><span>Total Students</span><strong>{{ student_count }}</strong></div></article>
+  <article><div class="stat-icon purple">▦</div><div><span>Total Subjects</span><strong>{{ subject_count }}</strong></div></article>
+  <article><div class="stat-icon green">✓</div><div><span>Marks Recorded</span><strong>{{ mark_count }}</strong></div></article>
+  <article><div class="stat-icon orange">◷</div><div><span>Attendance</span><strong>{{ attendance_percentage|round(1) if attendance_percentage is not none else '—' }}{% if attendance_percentage is not none %}%{% endif %}</strong></div></article>
+</section>
+<section class="grid">
+  <article class="card">
+    <div class="card-head"><div><p class="eyebrow">LATEST</p><h2>Recent Student Records</h2></div></div>
+    <div class="topper-list">
+      {% for student in recent_students %}
+      <a class="topper" href="{{ url_for('results', student_id=student.student_id) }}"><div class="avatar">{{ student.name[0] }}</div><div><strong>{{ student.name }}</strong><span>{{ student.student_id }} · {{ student.course }}</span></div><b>Year {{ student.year }}</b></a>
+      {% else %}<div class="empty">No student records found.</div>{% endfor %}
+    </div>
+  </article>
+  <article class="card">
+    <div class="card-head"><div><p class="eyebrow">PERFORMANCE</p><h2>Class Toppers</h2></div></div>
+    {% if toppers %}
+      <div class="topper-list">
+        {% for student, result in toppers[:5] %}
+          <a href="{{ url_for('report', student_id=student.student_id) }}" class="topper">
+            <div class="avatar">{{ student.name[0] }}</div>
+            <div><strong>{{ student.name }}</strong><span>{{ student.student_id }} · {{ student.course }}</span></div>
+            <b>{{ result.percentage|round(1) }}% <small>{{ result.grade }}</small></b>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">Complete marks are needed to rank students.</div>
+    {% endif %}
+  </article>
+  <article class="card">
+    <div class="card-head"><div><p class="eyebrow">ANALYTICS</p><h2>Subject Averages</h2></div></div>
+    {% for subject in subjects %}
+      <div class="progress-row">
+        <div><strong>{{ subject.name }}</strong><span>{{ subject.average|round(1) if subject.average is not none else 'No marks' }}</span></div>
+        {% if subject.average is not none %}<div class="progress"><i style="width: {{ subject.average|round(0) }}%"></i></div>{% endif %}
+      </div>
+    {% else %}
+      <div class="empty">No subjects found.</div>
+    {% endfor %}
+  </article>
+</section>
+{% endblock %}

@@ -1,6 +1,6 @@
 # Student Academic Record Management System
 
-A beginner-friendly, menu-driven Python console project for maintaining student profiles, subjects, marks, results, and attendance. It follows the supplied assignment and uses only Python standard-library modules.
+A beginner-friendly Flask web application for maintaining student profiles, subjects, marks, results, and attendance. The web interface uses Flask and the existing Python domain and CSV modules.
 
 ## Project structure
 
@@ -21,18 +21,19 @@ python-project/
 
 The sample CSV records are fictional. The application loads them at startup and saves successful changes to the matching CSV file. If the `data` directory or one of its files is missing, the application creates empty CSV files with the correct headers.
 
-## Requirements and running the project
+## Requirements and running the web application
 
 - Python 3.8 or newer
-- No third-party packages
+- Flask
 
-Open a terminal in the project folder and run:
+Install and start the application:
 
 ```text
-python app.py
+py -m pip install -r requirements.txt
+py web_app.py
 ```
 
-On Windows, `py app.py` is another option. The app starts with sample records, displays a numbered menu, and returns to the menu after each action. Choose **16. Exit** to close it. Options 17 and 18 update and delete subjects.
+Open `http://127.0.0.1:5000` in a browser.
 
 Run the automated tests from the project folder:
 

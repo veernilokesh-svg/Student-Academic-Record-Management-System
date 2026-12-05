@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Class Toppers | Academia{% endblock %}
+{% block content %}
+<header class="topbar"><div><p class="eyebrow">RANKINGS</p><h1>Class Toppers</h1></div></header>
+<section class="card table-card"><table><thead><tr><th>Rank</th><th>Student</th><th>Course</th><th>Total</th><th>Percentage</th><th>Grade</th><th></th></tr></thead><tbody>
+{% for student, result in toppers %}
+<tr><td><span class="rank">{{ loop.index }}</span></td><td><div class="person"><div class="avatar">{{ student.name[0] }}</div><div><strong>{{ student.name }}</strong><span>{{ student.student_id }}</span></div></div></td><td>{{ student.course }}</td><td>{{ result.total|round(1) }} / {{ result.maximum_total|round(1) }}</td><td><strong>{{ result.percentage|round(1) }}%</strong></td><td><span class="grade">{{ result.grade }}</span></td><td><a class="secondary" href="{{ url_for('report_card', student_id=student.student_id) }}">Report</a></td></tr>
+{% else %}<tr><td colspan="7" class="empty">Complete marks are required to rank students.</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Report Card | Academia{% endblock %}
+{% block content %}
+<header class="topbar"><div><p class="eyebrow">REPORT CARD</p><h1>{{ student.name }}</h1></div><a class="secondary" href="{{ url_for('marks') }}">Back to Results</a></header>
+<section class="report-layout">
+  <article class="card student-summary"><div class="avatar large">{{ student.name[0] }}</div><h2>{{ student.name }}</h2><p>{{ student.student_id }} · {{ student.course }}</p><div class="summary-grade">{{ result.grade }}<span>Grade</span></div><div class="summary-stats"><div><span>Total</span><strong>{{ result.total|round(1) }}/{{ result.maximum_total|round(1) }}</strong></div><div><span>Percentage</span><strong>{{ result.percentage|round(1) }}%</strong></div></div></article>
+  <article class="card report-table"><div class="card-head"><div><p class="eyebrow">ACADEMIC PERFORMANCE</p><h2>Subject Marks</h2></div><span class="status {{ result.overall_status().lower() }}">{{ result.overall_status() }}</span></div>
+  <table><thead><tr><th>Subject</th><th>Marks</th><th>Status</th></tr></thead><tbody>{% for subject_id, subject in subjects.items() %}{% set mark=result.subject_marks[subject_id] %}<tr><td><strong>{{ subject.subject_name }}</strong><span class="muted">{{ subject_id }}</span></td><td>{{ mark|round(1) }} / {{ subject.maximum_marks|round(1) }}</td><td><span class="status {{ result.subject_status(subject_id)|lower }}">{{ result.subject_status(subject_id) }}</span></td></tr>{% endfor %}</tbody></table></article>
+</section>
+{% endblock %}

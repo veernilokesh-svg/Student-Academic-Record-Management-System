@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Marks & Results | Academia{% endblock %}
+{% block content %}
+<header class="topbar"><div><p class="eyebrow">ASSESSMENT</p><h1>Marks & Results</h1></div><button class="primary" data-open-modal="mark-modal">+ Assign Marks</button></header>
+<section class="card table-card"><table><thead><tr><th>Student</th><th>Recorded</th><th>Total</th><th>Percentage</th><th>Grade</th><th>Status</th><th></th></tr></thead>
+<tbody>{% for row in rows %}<tr><td><div class="person"><div class="avatar">{{ row.student.name[0] }}</div><div><strong>{{ row.student.name }}</strong><span>{{ row.student.student_id }}</span></div></div></td><td>{{ row.result.subject_marks|length }} / {{ subjects|length }}</td><td>{{ row.result.total|round(1) }} / {{ row.result.maximum_total|round(1) }}</td><td><strong>{{ row.result.percentage|round(1) }}%</strong></td><td><span class="grade">{{ row.result.grade }}</span></td><td><span class="status {{ row.result.overall_status().lower() }}">{{ row.result.overall_status() }}</span></td><td><a class="secondary" href="{{ url_for('report', student_id=row.student.student_id) }}">Report</a></td></tr>
+{% else %}<tr><td colspan="7" class="empty">No students found.</td></tr>{% endfor %}</tbody></table></section>
+<dialog id="mark-modal"><form method="post" class="modal-form"><div class="modal-head"><h2>Assign Marks</h2><button type="button" class="close" data-close-modal>×</button></div>
+<label>Student<select name="student_id" required><option value="">Select student</option>{% for student_id, student in students.items() %}<option value="{{ student_id }}">{{ student.name }} ({{ student_id }})</option>{% endfor %}</select></label><label>Subject<select name="subject_id" required><option value="">Select subject</option>{% for subject_id, subject in subjects.items() %}<option value="{{ subject_id }}">{{ subject.subject_name }} — max {{ subject.maximum_marks|round(1) }}</option>{% endfor %}</select></label><label>Marks<input name="marks" type="number" min="0" step="0.01" required></label><button class="primary" type="submit">Save Marks</button></form></dialog>
+{% endblock %}
